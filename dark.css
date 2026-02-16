@@ -1,0 +1,96 @@
+body {
+    background-color: #0f1115;
+    color: #e6e6e6;
+}
+
+
+.section {
+    background: linear-gradient(135deg, #16181d, #1c1f26);
+    color: #e6e6e6;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+
+.header {
+    color: #ffffff;
+}
+
+
+#logo {
+    color: #ffffff;
+}
+
+#name-section p {
+    color: #cfcfcf;
+}
+
+
+.link-icon {
+    border-color: #d0d0d0;
+    background-color: #1a1c22;
+}
+
+.link-icon:hover {
+    background-color: #2a2d36;
+}
+
+
+#technical-skills > div > p {
+    border-color: #dcdcdc;
+    color: #ffffff;
+    background-color: transparent;
+}
+
+#technical-skills > div > p:hover {
+    background-color: #ffffff;
+    color: #111;
+}
+
+.quote-box {
+    background-color: #121417;
+    color: #ffffff;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+}
+
+.author {
+    color: #bdbdbd;
+}
+
+.game-table {
+    background-color: #1a1c22;
+    color: #e6e6e6;
+}
+
+.game-table thead {
+    background-color: #242730;
+}
+
+.game-table th {
+    color: #ffffff;
+}
+
+.game-table td {
+    color: #cfcfcf;
+}
+
+.game-table tbody tr {
+    border-bottom: 1px solid #2f333d;
+}
+
+.game-table tbody tr:hover {
+    background-color: #2a2e38;
+}
+
+.game-table td:first-child {
+    color: #ffffff;
+}
+
+
+hr {
+    border-color: #2a2d36;
+}
+
+
+.menu-item {
+    color: white 
+}

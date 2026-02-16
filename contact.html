@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cobtact Rehan</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playwrite+NZ+Basic:wght@100..400&display=swap');
+
+        * {
+            font-family: "Playwrite NZ Basic", cursive;
+            font-optical-sizing: auto;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .contact-section {
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #222;
+        }
+
+        .contact-header {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-form label {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            width: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #000;
+            outline: none;
+        }
+
+        .contact-form button {
+            padding: 14px 20px;
+            background-color: #000;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .contact-form button:hover {
+            background-color: #333;
+        }
+
+    </style>
+</head>
+<body>
+    <section class="contact-section">
+        <h2 class="contact-header">Contact Me</h2>
+
+        <form class="contact-form">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Your Email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Your Message" rows="6" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <script>
+        const form = document.querySelector(".contact-form");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault(); 
+
+        
+            const data = {
+                name: form.name.value,
+                email: form.email.value,
+                message: `Hi from ${form.name.value} <${form.email.value}>, \n${form.message.value}`
+            };
+
+            try {
+                const response = await fetch("https://email-generator-code.vercel.app/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    alert("Message sent successfully!");
+                    window.location.href = 'index.html';
+                } else {
+                    alert("Failed to send message. Try again.");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Error sending message. Check console.");
+            }
+        });
+
+    </script>
+</body>
+</html>
